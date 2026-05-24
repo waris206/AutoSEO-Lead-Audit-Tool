@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}SEO Audit Report | AutoSEO{% endblock %}
+
+{% block content %}
+  <section class="result-layout">
+    <div class="score-panel">
+      <p class="eyebrow">Audit Complete</p>
+      <h1>{{ result.score }}/100</h1>
+      <p>{{ result.url }}</p>
+      <a class="download-button" href="{{ url_for('download_report', filename=pdf_filename) }}">Download PDF</a>
+      {% if email_sent %}
+        <div class="notice success">PDF emailed to {{ email }}.</div>
+      {% elif email_error %}
+        <div class="notice warning">{{ email_error }}</div>
+      {% endif %}
+    </div>
+
+    <div class="details-panel">
+      <h2>Issues</h2>
+      {% if result.issues %}
+        <ul class="issue-list">
+          {% for issue in result.issues %}
+            <li>{{ issue }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No major homepage SEO issues were detected.</p>
+      {% endif %}
+
+      <h2>Top Recommendations</h2>
+      <ol class="recommendation-list">
+        {% for recommendation in result.recommendations %}
+          <li>{{ recommendation }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="snapshot-grid" aria-label="Audit snapshot">
+    <div><span>Title</span><strong>{{ result.title_length }} chars</strong></div>
+    <div><span>Description</span><strong>{{ result.meta_description_length }} chars</strong></div>
+    <div><span>H1 Count</span><strong>{{ result.h1_count }}</strong></div>
+    <div><span>Images Missing Alt</span><strong>{{ result.images_missing_alt }}/{{ result.images_total }}</strong></div>
+    <div><span>Viewport</span><strong>{{ "Present" if result.has_viewport else "Missing" }}</strong></div>
+    <div><span>Canonical</span><strong>{{ "Present" if result.has_canonical else "Missing" }}</strong></div>
+    <div><span>Robots Meta</span><strong>{{ "Present" if result.has_robots_meta else "Missing" }}</strong></div>
+    <div><span>PageSpeed</span><strong>{% if result.pagespeed and result.pagespeed.performance_score is not none %}{{ result.pagespeed.performance_score }}/100{% else %}Skipped{% endif %}</strong></div>
+  </section>
+{% endblock %}
+

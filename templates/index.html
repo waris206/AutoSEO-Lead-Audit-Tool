@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="audit-panel">
+    <div class="intro">
+      <p class="eyebrow">Lead Magnet SEO Report</p>
+      <h1>Audit a homepage and capture the lead in one clean flow.</h1>
+      <p class="lede">
+        Enter a public website and email address. AutoSEO checks homepage SEO basics,
+        creates a short PDF report, and stores the lead for follow-up.
+      </p>
+    </div>
+
+    <form class="audit-form" method="post" action="{{ url_for('audit') }}">
+      <label for="website_url">Website URL</label>
+      <input id="website_url" name="website_url" type="url" placeholder="https://example.com" required>
+
+      <label for="email">Lead email</label>
+      <input id="email" name="email" type="email" placeholder="owner@example.com" required>
+
+      <label class="checkbox-row" for="send_email">
+        <input id="send_email" name="send_email" type="checkbox">
+        <span>Email the PDF report if SMTP is configured</span>
+      </label>
+
+      <button type="submit">Generate audit report</button>
+    </form>
+  </section>
+
+  <section class="feature-strip" aria-label="Included audit checks">
+    <div>
+      <strong>Metadata</strong>
+      <span>Title and description length</span>
+    </div>
+    <div>
+      <strong>Structure</strong>
+      <span>H1 and image alt coverage</span>
+    </div>
+    <div>
+      <strong>Technical</strong>
+      <span>Viewport, canonical, robots, speed</span>
+    </div>
+  </section>
+{% endblock %}
+
